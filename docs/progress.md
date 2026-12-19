@@ -8,3 +8,7 @@ See the [pull request and checks](https://github.com/flowaxis-dev/runtime-go/pul
 Go 1.27.5 sample tests and Linux arm64 packaging. The HTTP sample exercises the archive format only.
 
 Next step — Add normalized arguments, isolated script execution, dependency lock checks, JSON reports and a Lambda handler fixture.
+
+## 2026-12-19 · F3 integration
+
+PR #1 now separates build and native test, checks locks, and exercises isolated scripts in CI. Local checks cover failures, empty tests and changed locks. Core owns the Lambda fixture and ZIP acceptance. Next verify cross-repository pins on each adapter update.

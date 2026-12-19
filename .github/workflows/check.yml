@@ -32,3 +32,10 @@ jobs:
           python3 tools/package_go.py examples/basic/app "$RUNNER_TEMP/sample.zip" --arch arm64
           unzip -t "$RUNNER_TEMP/sample.zip"
           python3 -m unittest discover -s tests -v
+      - name: Exercise isolated scripts
+        run: |
+          export PHASE_JSON='{"script":"go version && test ! -S /var/run/docker.sock"}'
+          python3 tools/package_go.py examples/basic/app "$RUNNER_TEMP/report" --stage test
+          export PHASE_JSON='{"script":"go build -o /out/bootstrap .","env":{"GOARCH":"arm64"}}'
+          python3 tools/package_go.py examples/basic/app "$RUNNER_TEMP/custom.zip" --stage build
+          unzip -t "$RUNNER_TEMP/custom.zip"

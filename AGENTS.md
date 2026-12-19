@@ -3,3 +3,4 @@
 Implement only the Go runtime interface agreed with core. Do not embed cloud credentials, IAM or deployment policy. Build and test exact revisions using locked dependencies and an isolated runner. Do not publish artifacts or tags before approval and CI. Keep examples and tests in this repository. Use PRs and preserve protected branches.
 
 Read roadmap.md and docs/progress.md before changes and update both with scope, verification and remaining work.
+Keep native tests mandatory for every script path. Never expose runner credentials to consumer commands.
