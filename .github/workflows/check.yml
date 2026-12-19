@@ -39,7 +39,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: flowaxis-dev/core/.github/workflows/feature.yml@5ba12ba80a2183705808501c47c242ea9fc27e0d
+    uses: flowaxis-dev/core/.github/workflows/feature.yml@d0b7aeb57c82f740510f7269b5f149285ee2e15f
     with:
       fixture: examples/basic
   review:

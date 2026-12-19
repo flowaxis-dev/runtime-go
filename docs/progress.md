@@ -18,3 +18,5 @@ CI caught an empty stdin on the container invocation. Keep interactive stdin ena
 
 PR #1 verifies merge parents, route, secrets and applicable checks. Review the latest flowaxis-merge job on the current candidate. No ruleset was changed and no major version was published.
 The basic HTTP example exercises ECS image building through the pinned Core Feature workflow from another repository. The candidate workflow uses the earlier qualified runtime revision and does not depend on this caller.
+
+The current pilot uses examples/basic for EC2 on push and PR at Core d0b7aeb57c82f740510f7269b5f149285ee2e15f. The Core matrix keeps the ECS build. Only the service declaration changed in the sample. Both runs build an image without publishing it.

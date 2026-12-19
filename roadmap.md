@@ -4,3 +4,5 @@
 - F4 — verify the pinned adapter against Core fixtures on the candidate merge.
 - Pending — qualify external dependency policy and the compatibility matrix before v1.
 - F7 in review — validate the exact merge candidate and secret scan before enabling required checks.
+
+- Exercise EC2 OCI builds externally while retaining ECS coverage in Core. Registry publishing, deployment and recovery remain unqualified.

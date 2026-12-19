@@ -24,7 +24,7 @@ infra:
   working-directory: infra
 deployment:
   provider: aws
-  service: ecs
+  service: ec2
 aws:
   hom:
     enabled: false
@@ -36,7 +36,5 @@ aws:
       plan: flowaxis-example-plan
       apply: flowaxis-example-apply
       deploy: flowaxis-example-deploy
-    ecs:
-      cluster: example-cluster
-      service: example-api
-      container: app
+    ec2:
+      deployment-group: example-api

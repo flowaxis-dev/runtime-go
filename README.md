@@ -1,6 +1,6 @@
 # FlowAxis Go runtime
 
-Development preview. The Go runtime adapter will provide reusable setup, build, test and package workflows. This first slice includes a dependency-free sample HTTP service and local tests; reusable workflows and cloud integration are not implemented yet.
+Development preview. The Go runtime adapter builds and tests a dependency-free HTTP service. The pinned Core Feature pilot validates the EC2 image path on disposable runners. No registry push or deployment.
 
 ```sh
 cd examples/basic/app
