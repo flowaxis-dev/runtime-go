@@ -20,3 +20,5 @@ PR #1 verifies merge parents, route, secrets and applicable checks. Review the l
 The basic HTTP example exercises ECS image building through the pinned Core Feature workflow from another repository. The candidate workflow uses the earlier qualified runtime revision and does not depend on this caller.
 
 The current pilot uses examples/basic for EC2 on push and PR at Core d0b7aeb57c82f740510f7269b5f149285ee2e15f. The Core matrix keeps the ECS build. Only the service declaration changed in the sample. Both runs build an image without publishing it.
+
+Core 2af7fd5fd42ef85bd8a59a4e9867cce66e786b18 pilot on push and PR. Compare the OCI manifest from two uncached builds with independent local bytes. The reviewer signs outside CI. No deployment or upload.

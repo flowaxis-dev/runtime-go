@@ -6,3 +6,5 @@
 - F7 in review — validate the exact merge candidate and secret scan before enabling required checks.
 
 - Exercise EC2 OCI builds externally while retaining ECS coverage in Core. Registry publishing, deployment and recovery remain unqualified.
+
+- Compare push and PR evidence using a separate reviewer and persistent replay checks before considering reuse.

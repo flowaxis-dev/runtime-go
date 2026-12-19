@@ -7,3 +7,5 @@ Keep native tests mandatory for every script path. Never expose runner credentia
 Preserve the flowaxis-merge result check and the read-only review workflow. Pin shared cross-repository workflows by commit.
 
 Keep the external EC2 image pilot build-only. Core covers ECS independently.
+
+Keep offline reviewer keys outside all consumer workflows.

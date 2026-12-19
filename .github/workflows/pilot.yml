@@ -7,6 +7,6 @@ permissions:
   pull-requests: read
 jobs:
   pilot:
-    uses: flowaxis-dev/core/.github/workflows/feature.yml@d0b7aeb57c82f740510f7269b5f149285ee2e15f
+    uses: flowaxis-dev/core/.github/workflows/feature.yml@2af7fd5fd42ef85bd8a59a4e9867cce66e786b18
     with:
       fixture: examples/basic
