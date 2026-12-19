@@ -13,3 +13,8 @@ Next step — Add normalized arguments, isolated script execution, dependency lo
 
 PR #1 now separates build and native test, checks locks, and exercises isolated scripts in CI. Local checks cover failures, empty tests and changed locks. Core owns the Lambda fixture and ZIP acceptance. Next verify cross-repository pins on each adapter update.
 CI caught an empty stdin on the container invocation. Keep interactive stdin enabled without a TTY and test an explicit nonzero exit.
+
+## 2026-12-19 · F7 governance
+
+PR #1 verifies merge parents, route, secrets and applicable checks. Review the latest flowaxis-merge job on the current candidate. No ruleset was changed and no major version was published.
+The basic HTTP example exercises ECS image building through the pinned Core Feature workflow from another repository. The candidate workflow uses the earlier qualified runtime revision and does not depend on this caller.

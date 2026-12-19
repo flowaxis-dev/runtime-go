@@ -1,0 +1,12 @@
+name: External consumer pilot
+on:
+  push:
+    branches: [feature/offline-foundation]
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  pilot:
+    uses: flowaxis-dev/core/.github/workflows/feature.yml@5ba12ba80a2183705808501c47c242ea9fc27e0d
+    with:
+      fixture: examples/basic
