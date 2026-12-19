@@ -13,7 +13,7 @@ IMAGE = "golang:1.27.5-bookworm@sha256:d1bc0f00c05a24cd683dedbfc646002be4721ad99
 def run_script(app, tmp, script, env):
     # Only the input tree and module cache are visible read-only. No runner socket.
     subprocess.run([
-        "docker", "run", "--rm", "--network=none", "--cap-drop=ALL",
+        "docker", "run", "--rm", "-i", "--network=none", "--cap-drop=ALL",
         "--security-opt=no-new-privileges", "--read-only", "--user", f"{os.getuid()}:{os.getgid()}",
         "--pids-limit=256", "--memory=3g", "--cpus=2", "--tmpfs", "/tmp:exec,size=2g",
         "-v", f"{app.resolve()}:/app:ro", "-w", "/app",

@@ -12,3 +12,4 @@ Next step — Add normalized arguments, isolated script execution, dependency lo
 ## 2026-12-19 · F3 integration
 
 PR #1 now separates build and native test, checks locks, and exercises isolated scripts in CI. Local checks cover failures, empty tests and changed locks. Core owns the Lambda fixture and ZIP acceptance. Next verify cross-repository pins on each adapter update.
+CI caught an empty stdin on the container invocation. Keep interactive stdin enabled without a TTY and test an explicit nonzero exit.

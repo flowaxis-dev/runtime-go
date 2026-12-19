@@ -39,3 +39,8 @@ jobs:
           export PHASE_JSON='{"script":"go build -o /out/bootstrap .","env":{"GOARCH":"arm64"}}'
           python3 tools/package_go.py examples/basic/app "$RUNNER_TEMP/custom.zip" --stage build
           unzip -t "$RUNNER_TEMP/custom.zip"
+          export PHASE_JSON='{"script":"exit 1"}'
+          if python3 tools/package_go.py examples/basic/app "$RUNNER_TEMP/unexpected" --stage test; then
+            exit 1
+          fi
+          test ! -e "$RUNNER_TEMP/unexpected"
