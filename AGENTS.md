@@ -13,3 +13,5 @@ Keep offline reviewer keys outside all consumer workflows.
 Keep pilot and consumer on one immutable Core Feature revision. Check both events and their OCI digests before updating the qualification record. Keep historical signatures separate.
 
 Keep the public Core Lambda transfer out of this EC2 pilot. Verify zero uploaded artifacts for both events when updating the Feature pin.
+
+Keep hosted Lambda retention restricted to Core even when the shared Feature retention period changes.

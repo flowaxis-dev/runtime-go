@@ -32,3 +32,7 @@ Push and PR use Core cf5ffa16945015d44cba4237f7f8cf075ae3e500 for the existing e
 ## 2026-12-20 - Verify external isolation
 
 The EC2 push and PR workflows pin Core 6ad2e54e3eca43b1f5c6ea2f4716c8206a7263b7. This consumer runs outside the Core Lambda fixture. Check both OCI records and confirm that both Actions runs produced zero uploaded artifacts. The Go implementation and its independent adapter pin are unchanged.
+
+## 2026-12-20 · Core retention boundary
+
+Both events pin Core 77a8de5317d3498bc2221a6aaa53feb076cdeb1d. Only the internal Lambda retention changed. Recheck both OCI manifest digests and the empty artifact inventories for this external EC2 fixture.

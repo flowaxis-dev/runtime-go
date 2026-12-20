@@ -12,3 +12,5 @@
 - Requalify the EC2 build-only pilot on the consolidated Core. Compare the same tree and OCI manifest from push and PR. Keep the adapter pin independent of the consumer.
 
 - Verify the external build-only boundary after the internal Lambda transfer change. Require zero uploads for the EC2 sample on push and PR.
+
+- Recheck EC2 isolation with seven-day Core Lambda retention on push and PR.
