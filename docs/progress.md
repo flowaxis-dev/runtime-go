@@ -28,3 +28,7 @@ Requalify push and PR at Core 2e902953d1596829cfc740afa7e42e0c2534695a. The upda
 ## 2026-12-20 - Consolidated Core pilot
 
 Push and PR use Core cf5ffa16945015d44cba4237f7f8cf075ae3e500 for the existing examples/basic Go, EC2 and OpenTofu fixture. The Core adapter reference stays unchanged. Compare the two fresh candidate records and check the event, tree, configuration, locks, tool matrix and manifest. This run grants no publishing or deployment authority. Earlier signatures remain historical.
+
+## 2026-12-20 - Verify external isolation
+
+The EC2 push and PR workflows pin Core 6ad2e54e3eca43b1f5c6ea2f4716c8206a7263b7. This consumer runs outside the Core Lambda fixture. Check both OCI records and confirm that both Actions runs produced zero uploaded artifacts. The Go implementation and its independent adapter pin are unchanged.

@@ -11,3 +11,5 @@ Keep the external EC2 image pilot build-only. Core covers ECS independently.
 Keep offline reviewer keys outside all consumer workflows.
 
 Keep pilot and consumer on one immutable Core Feature revision. Check both events and their OCI digests before updating the qualification record. Keep historical signatures separate.
+
+Keep the public Core Lambda transfer out of this EC2 pilot. Verify zero uploaded artifacts for both events when updating the Feature pin.
