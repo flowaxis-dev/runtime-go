@@ -8,3 +8,5 @@
 - Exercise EC2 OCI builds externally while retaining ECS coverage in Core. Registry publishing, deployment and recovery remain unqualified.
 
 - Compare push and PR evidence using a separate reviewer and persistent replay checks before considering reuse.
+
+- Requalify the EC2 build-only pilot on the consolidated Core. Compare the same tree and OCI manifest from push and PR. Keep the adapter pin independent of the consumer.

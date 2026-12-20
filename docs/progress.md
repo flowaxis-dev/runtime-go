@@ -24,3 +24,7 @@ The current pilot uses examples/basic for EC2 on push and PR at Core d0b7aeb57c8
 Core 2af7fd5fd42ef85bd8a59a4e9867cce66e786b18 pilot on push and PR. Compare the OCI manifest from two uncached builds with independent local bytes. The reviewer signs outside CI. No deployment or upload.
 
 Requalify push and PR at Core 2e902953d1596829cfc740afa7e42e0c2534695a. The updated compatibility matrix includes simulated Python delivery. Evidence from earlier pilots cannot authorize reuse.
+
+## 2026-12-20 - Consolidated Core pilot
+
+Push and PR use Core cf5ffa16945015d44cba4237f7f8cf075ae3e500 for the existing examples/basic Go, EC2 and OpenTofu fixture. The Core adapter reference stays unchanged. Compare the two fresh candidate records and check the event, tree, configuration, locks, tool matrix and manifest. This run grants no publishing or deployment authority. Earlier signatures remain historical.

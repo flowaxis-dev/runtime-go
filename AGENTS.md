@@ -9,3 +9,5 @@ Preserve the flowaxis-merge result check and the read-only review workflow. Pin 
 Keep the external EC2 image pilot build-only. Core covers ECS independently.
 
 Keep offline reviewer keys outside all consumer workflows.
+
+Keep pilot and consumer on one immutable Core Feature revision. Check both events and their OCI digests before updating the qualification record. Keep historical signatures separate.
