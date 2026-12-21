@@ -1,0 +1,38 @@
+# Engineering checkpoint
+
+## 2026-12-19 · Native tests and Linux Go ZIP packaging
+
+Initial integration targets `release/0.1.0` from `feature/offline-foundation`.
+See the [pull request and checks](https://github.com/flowaxis-dev/runtime-go/pulls?q=is%3Apr+head%3Afeature%2Foffline-foundation) for the exact head and merge candidate. Local scope only. No release or cloud qualification.
+
+Go 1.27.5 sample tests and Linux arm64 packaging. The HTTP sample exercises the archive format only.
+
+Next step — Add normalized arguments, isolated script execution, dependency lock checks, JSON reports and a Lambda handler fixture.
+
+## 2026-12-19 · F3 integration
+
+PR #1 now separates build and native test, checks locks, and exercises isolated scripts in CI. Local checks cover failures, empty tests and changed locks. Core owns the Lambda fixture and ZIP acceptance. Next verify cross-repository pins on each adapter update.
+CI caught an empty stdin on the container invocation. Keep interactive stdin enabled without a TTY and test an explicit nonzero exit.
+
+## 2026-12-19 · F7 governance
+
+PR #1 verifies merge parents, route, secrets and applicable checks. Review the latest flowaxis-merge job on the current candidate. No ruleset was changed and no major version was published.
+The basic HTTP example exercises ECS image building through the pinned Core Feature workflow from another repository. The candidate workflow uses the earlier qualified runtime revision and does not depend on this caller.
+
+The current pilot uses examples/basic for EC2 on push and PR at Core d0b7aeb57c82f740510f7269b5f149285ee2e15f. The Core matrix keeps the ECS build. Only the service declaration changed in the sample. Both runs build an image without publishing it.
+
+Core 2af7fd5fd42ef85bd8a59a4e9867cce66e786b18 pilot on push and PR. Compare the OCI manifest from two uncached builds with independent local bytes. The reviewer signs outside CI. No deployment or upload.
+
+Requalify push and PR at Core 2e902953d1596829cfc740afa7e42e0c2534695a. The updated compatibility matrix includes simulated Python delivery. Evidence from earlier pilots cannot authorize reuse.
+
+## 2026-12-20 - Consolidated Core pilot
+
+Push and PR use Core cf5ffa16945015d44cba4237f7f8cf075ae3e500 for the existing examples/basic Go, EC2 and OpenTofu fixture. The Core adapter reference stays unchanged. Compare the two fresh candidate records and check the event, tree, configuration, locks, tool matrix and manifest. This run grants no publishing or deployment authority. Earlier signatures remain historical.
+
+## 2026-12-20 - Verify external isolation
+
+The EC2 push and PR workflows pin Core 6ad2e54e3eca43b1f5c6ea2f4716c8206a7263b7. This consumer runs outside the Core Lambda fixture. Check both OCI records and confirm that both Actions runs produced zero uploaded artifacts. The Go implementation and its independent adapter pin are unchanged.
+
+## 2026-12-20 · Core retention boundary
+
+Both events pin Core 77a8de5317d3498bc2221a6aaa53feb076cdeb1d. Only the internal Lambda retention changed. Recheck both OCI manifest digests and the empty artifact inventories for this external EC2 fixture.
