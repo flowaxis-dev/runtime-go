@@ -1,0 +1,68 @@
+name: Library checks
+on:
+  pull_request:
+    branches: [main, 'release/**']
+permissions:
+  contents: read
+  pull-requests: read
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - run: |
+          test -z "$(gofmt -l examples/basic/app)"
+          python3 tools/package_go.py examples/basic/app "$RUNNER_TEMP/sample.zip" --arch arm64
+          unzip -t "$RUNNER_TEMP/sample.zip"
+          python3 -m unittest discover -s tests -v
+      - name: Exercise isolated scripts
+        run: |
+          export PHASE_JSON='{"script":"go version && test ! -S /var/run/docker.sock"}'
+          python3 tools/package_go.py examples/basic/app "$RUNNER_TEMP/report" --stage test
+          export PHASE_JSON='{"script":"go build -o /out/bootstrap .","env":{"GOARCH":"arm64"}}'
+          python3 tools/package_go.py examples/basic/app "$RUNNER_TEMP/custom.zip" --stage build
+          unzip -t "$RUNNER_TEMP/custom.zip"
+          export PHASE_JSON='{"script":"exit 1"}'
+          if python3 tools/package_go.py examples/basic/app "$RUNNER_TEMP/unexpected" --stage test; then
+            exit 1
+          fi
+          test ! -e "$RUNNER_TEMP/unexpected"
+  consumer:
+    if: startsWith(github.base_ref, 'release/')
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: flowaxis-dev/core/.github/workflows/feature.yml@77a8de5317d3498bc2221a6aaa53feb076cdeb1d
+    with:
+      fixture: examples/basic
+  review:
+    permissions:
+      contents: read
+    uses: flowaxis-dev/core/.github/workflows/review.yml@bbdd46c9221f880af120981e6497086af686b534
+  flowaxis-merge:
+    needs: [check, review, consumer]
+    if: always()
+    permissions: {}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 2
+    steps:
+      - name: Require all applicable jobs
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          expected = dict.fromkeys(["check","review","consumer"], "success")
+          if os.environ["GITHUB_BASE_REF"] == "main":
+              expected["consumer"] = "skipped"
+          actual = {name: job["result"] for name, job in json.loads(os.environ["RESULTS"]).items()}
+          if actual != expected:
+              raise SystemExit(f"Unexpected results {actual}")
+          PY
