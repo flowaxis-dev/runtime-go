@@ -10,7 +10,7 @@ class ConsumerTests(unittest.TestCase):
         pins = []
         for workflow in ("pilot.yml", "check.yml"):
             content = (root / workflow).read_text()
-            matches = re.findall(r"^ +uses: flowaxis-dev/core/\.github/workflows/feature\.yml@([0-9a-f]{40})$",
+            matches = re.findall(r"^ +uses: flowaxis-dev/core/\.github/workflows/feature\.yml@(v[0-9]+|[0-9a-f]{40})$",
                                  content, re.MULTILINE)
             self.assertEqual(len(matches), 1, workflow)
             pins.append(matches[0])
