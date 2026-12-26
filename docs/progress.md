@@ -36,3 +36,7 @@ The EC2 push and PR workflows pin Core 6ad2e54e3eca43b1f5c6ea2f4716c8206a7263b7.
 ## 2026-12-20 · Core retention boundary
 
 Both events pin Core 77a8de5317d3498bc2221a6aaa53feb076cdeb1d. Only the internal Lambda retention changed. Recheck both OCI manifest digests and the empty artifact inventories for this external EC2 fixture.
+
+## 2026-12-26 · Core pin
+
+The Core reusable workflows in this repository are pinned to the commit of v2.1.0, `f1f4c97c6bd4cab9e2c6f4884ad33e305330a731`. Verified by the pull request checks only. No cloud qualification.

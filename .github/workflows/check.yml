@@ -39,13 +39,13 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: flowaxis-dev/core/.github/workflows/feature.yml@v1
+    uses: flowaxis-dev/core/.github/workflows/feature.yml@f1f4c97c6bd4cab9e2c6f4884ad33e305330a731 # v2.1.0
     with:
       fixture: examples/basic
   review:
     permissions:
       contents: read
-    uses: flowaxis-dev/core/.github/workflows/review.yml@v1
+    uses: flowaxis-dev/core/.github/workflows/review.yml@f1f4c97c6bd4cab9e2c6f4884ad33e305330a731 # v2.1.0
   flowaxis-merge:
     needs: [check, review, consumer]
     if: always()
