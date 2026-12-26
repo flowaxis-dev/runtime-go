@@ -14,3 +14,5 @@
 - Verify the external build-only boundary after the internal Lambda transfer change. Require zero uploads for the EC2 sample on push and PR.
 
 - Recheck EC2 isolation with seven-day Core Lambda retention on push and PR.
+
+- Release flow in use: pull requests and tags are created by Core `flow.yml`.
