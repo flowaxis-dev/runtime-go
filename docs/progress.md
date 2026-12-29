@@ -44,3 +44,7 @@ The Core reusable workflows in this repository are pinned to the commit of v2.1.
 ## 2026-12-26 · Release flow
 
 `release-flow.yml` calls the flow of Core `v2.1.0`: it opens the pull requests from a change to `release/X.Y.Z` and from there to `main`, and the merge into `main` creates the tag. People only merge. The first tag of the flow in this repository is `v1.0.1`. No library code changed.
+
+## 2026-12-29 · GitHub App in the release flow
+
+`release-flow.yml` and the review check use Core `v3.0.0`. The pull requests of the flow are opened with a token of the GitHub App in `FLOW_APP_CLIENT_ID` and `FLOW_APP_PRIVATE_KEY` instead of `FLOW_TOKEN`, so their checks start without a click. Without the App the run fails and says what is missing. The tag still uses `GITHUB_TOKEN`.
