@@ -37,3 +37,15 @@ class PackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder, patch("tools.package_go.run_script", side_effect=error):
             with self.assertRaises(subprocess.CalledProcessError):
                 phase(Path("examples/basic/app"), "test", {"script": "false"}, Path(folder) / "report")
+
+    def test_trimmed_tests_are_opt_in_and_keep_the_zip(self):
+        real, zips = subprocess.run, []
+        for trim in (False, True):
+            with tempfile.TemporaryDirectory() as folder:
+                output = Path(folder) / "bundle.zip"
+                with patch("tools.package_go.subprocess.run", side_effect=real) as run:
+                    package(Path("examples/basic/app"), output, "arm64", trim_tests=trim)
+                test, = [c.args[0] for c in run.call_args_list if c.args[0][:2] == ["go", "test"]]
+                self.assertEqual("-trimpath" in test, trim)
+                zips.append(output.read_bytes())
+        self.assertEqual(*zips)

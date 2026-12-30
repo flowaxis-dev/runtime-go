@@ -17,6 +17,8 @@ From the repository root with Go 1.27.5 and Python 3.12+ on PATH, run
 with a new output path. Run `python -m unittest discover -s tests` for failure cases.
 The helper tests natively and builds for Linux with CGO disabled. Use only trusted dependency-free fixtures on disposable runners. Custom YAML and dependency fetching are pending.
 
+With `--arch`, the option `--trim-tests` runs the tests with `-trimpath`, like the build. When the runner has the target architecture, the build then reuses the dependencies that the tests compiled in the same run. The ZIP is the same with or without it. Source paths inside the tests become module paths, so a test that finds its files with `runtime.Caller` can fail. It is off by default.
+
 ## Feature phases
 
 Core supplies the normalized stage as PHASE_JSON and runs the helper with APP OUTPUT --stage test or --stage build. Use Go 1.27.5 on a fresh Linux runner. Dependencies with go.sum download via the Go proxy before verification. Changes to either module file block the job. Tests always run natively across ./... with JSON lines and optional coverage. At least one test must pass. Builds use Linux and the requested architecture. ZIP entries are executable bootstrap files.

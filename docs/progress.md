@@ -48,3 +48,7 @@ The Core reusable workflows in this repository are pinned to the commit of v2.1.
 ## 2026-12-29 · GitHub App in the release flow
 
 `release-flow.yml` and the review check use Core `v3.0.0`. The pull requests of the flow are opened with a token of the GitHub App in `FLOW_APP_CLIENT_ID` and `FLOW_APP_PRIVATE_KEY` instead of `FLOW_TOKEN`, so their checks start without a click. Without the App the run fails and says what is missing. The tag still uses `GITHUB_TOKEN`.
+
+## 2026-12-30 · Tests with the flags of the build
+
+`package_go.py --arch` takes the optional `--trim-tests`. One run each on GitHub runners with four CPUs, with a module that uses the AWS SDK, took 71 s on x86-64, 49 s on ARM64 and 22 s on ARM64 with the option, with identical ZIPs. Nothing is stored between runs. The checks now run on both architectures. Remaining: `cloud-aws` passes the option in `lambda-publish.yml` when the caller picks the ARM64 runner.
