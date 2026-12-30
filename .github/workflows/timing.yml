@@ -1,0 +1,28 @@
+name: Timing (temporary)
+on:
+  push:
+    branches: [test/trim-timing]
+permissions:
+  contents: read
+jobs:
+  time:
+    strategy:
+      matrix:
+        include:
+          - {runner: ubuntu-24.04, flag: ''}
+          - {runner: ubuntu-24.04-arm, flag: ''}
+          - {runner: ubuntu-24.04-arm, flag: --trim-tests}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - run: |
+          nproc
+          s=$(date +%s); python3 tools/package_go.py timing "$RUNNER_TEMP/o.zip" --arch arm64 ${{ matrix.flag }}
+          echo "RESULT ${{ matrix.runner }} ${{ matrix.flag }} $(( $(date +%s) - s ))s $(sha256sum "$RUNNER_TEMP/o.zip")"
