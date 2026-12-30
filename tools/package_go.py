@@ -71,6 +71,8 @@ def phase(app, stage, config, output):
             run_script(app, tmp, config["script"], env)
         if not build:
             args = ["test", "-mod=readonly", "-count=1", "-json"]
+            if config.get("trimpath"):
+                args.append("-trimpath")
             if config.get("coverage"):
                 args.append("-cover")
             if "-v" in options:
@@ -95,9 +97,10 @@ def phase(app, stage, config, output):
         raise ValueError("dependency lock changed")
 
 
-def package(app, output, arch, verbose=False):
+def package(app, output, arch, verbose=False, trim_tests=False):
     with tempfile.TemporaryDirectory() as tmp:
-        phase(app, "test", {"coverage": True, "parameters": ["-v"] if verbose else []},
+        # With the flags of the build, tests on the target architecture leave dependencies ready for it.
+        phase(app, "test", {"coverage": True, "parameters": ["-v"] if verbose else [], "trimpath": trim_tests},
               Path(tmp) / "report.jsonl")
         phase(app, "build", {"env": {"GOARCH": arch}}, output)
 
@@ -108,11 +111,12 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("--arch", choices=["amd64", "arm64"])
     parser.add_argument("--verbose", action="store_true")
+    parser.add_argument("--trim-tests", action="store_true", help="only with --arch")
     parser.add_argument("--stage", choices=["build", "test"])
     args = parser.parse_args()
     if args.stage:
         phase(args.app, args.stage, json.loads(os.environ["PHASE_JSON"]), args.output)
     elif args.arch:
-        package(args.app, args.output, args.arch, args.verbose)
+        package(args.app, args.output, args.arch, args.verbose, args.trim_tests)
     else:
         parser.error("select --stage or --arch")
