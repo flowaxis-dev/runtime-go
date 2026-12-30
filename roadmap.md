@@ -16,3 +16,4 @@
 - Recheck EC2 isolation with seven-day Core Lambda retention on push and PR.
 
 - Release flow in use: pull requests and tags are created by Core `flow.yml`.
+- In review — `--trim-tests` in `package_go.py`. Next: use it in `lambda-publish.yml` of `cloud-aws` on the ARM64 runner.
